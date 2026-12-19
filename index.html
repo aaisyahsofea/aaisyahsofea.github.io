@@ -28,4 +28,1348 @@
             --glow-1: rgba(243, 234, 216, 0.11);
             --glow-2: rgba(160, 156, 148, 0.10);
             --glow-3: rgba(255, 255, 255, 0.07);
-            --nav-bg:
+            --nav-bg: rgba(13, 13, 13, 0.82);
+            --dot-color: rgba(243, 234, 216, 0.08);
+            --btn-text-dark: #111111;
+        }
+
+        [data-theme="light"] {
+            /* Light Mode: Warm Cream, Alabaster White, Charcoal Black & Grey */
+            --bg-gradient: linear-gradient(135deg, #FAF8F5 0%, #F2EFE9 50%, #E8E3D9 100%);
+            --bg-secondary: rgba(255, 255, 255, 0.94);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-hover: #FFFFFF;
+            --card-border: rgba(24, 24, 24, 0.14);
+            --text-primary: #141414;      /* Hitam Arang */
+            --text-secondary: #52504C;    /* Kelabu Gelap */
+
+            --accent-cream: #3A3732;      /* Hitam Kelabu Hangat */
+            --accent-white: #141414;      /* Hitam Pekat */
+            --accent-silver: #6E6B65;     /* Kelabu Sederhana */
+            --accent-sand: #8C8272;       /* Krim Gelap */
+
+            --glow-1: rgba(20, 20, 20, 0.06);
+            --glow-2: rgba(140, 130, 114, 0.12);
+            --glow-3: rgba(82, 80, 76, 0.07);
+            --nav-bg: rgba(250, 248, 245, 0.86);
+            --dot-color: rgba(20, 20, 20, 0.08);
+            --btn-text-dark: #FAF8F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            line-height: 1.65;
+            transition: background 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Corak titik halus latar belakang */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(var(--dot-color) 1.3px, transparent 1.3px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        /* Floating Monochrome & Cream Aurora Orbs */
+        .aurora {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            pointer-events: none;
+            z-index: -1;
+            animation: floatOrb 11s ease-in-out infinite alternate;
+        }
+
+        .aurora-1 { width: 480px; height: 480px; top: -110px; left: 4%; background: var(--glow-1); }
+        .aurora-2 { width: 500px; height: 500px; top: 22%; right: 3%; background: var(--glow-2); animation-delay: -4s; }
+        .aurora-3 { width: 450px; height: 450px; bottom: -60px; left: 26%; background: var(--glow-3); animation-delay: -8s; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(42px, 28px) scale(1.1); }
+        }
+
+        /* Sticky Glass Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--nav-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .nav-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0.95rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 0.04em;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-white), var(--accent-sand));
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .theme-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--accent-sand);
+            transform: translateY(-1px);
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4.25rem 0 3.5rem;
+            display: grid;
+            grid-template-columns: 1.25fr 0.95fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--accent-cream);
+            padding: 0.42rem 1rem;
+            border-radius: 999px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1.15rem;
+            transform: rotate(-1.5deg);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-cream);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(243, 234, 216, 0.55); }
+            70% { box-shadow: 0 0 0 8px rgba(243, 234, 216, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(243, 234, 216, 0); }
+        }
+
+        /* HUGE WELCOME HEADING */
+        .mega-welcome {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.7rem, 5.2vw, 4.35rem);
+            font-weight: 900;
+            line-height: 1.04;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .mega-welcome .top-line {
+            display: block;
+            font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+            color: var(--text-secondary);
+            letter-spacing: 0.08em;
+            margin-bottom: 0.2rem;
+        }
+
+        .mega-welcome .highlight-line {
+            display: block;
+            background: linear-gradient(115deg, var(--accent-white) 10%, var(--accent-cream) 55%, var(--accent-silver) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-wrapper {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--accent-sand);
+            margin-bottom: 1.15rem;
+            min-height: 1.65rem;
+        }
+
+        .hero-story {
+            color: var(--text-secondary);
+            font-size: 1.02rem;
+            margin-bottom: 2rem;
+            max-width: 560px;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.5rem;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .btn-glow {
+            background: linear-gradient(135deg, var(--accent-cream), var(--accent-white));
+            color: var(--btn-text-dark);
+            border: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+        }
+
+        [data-theme="light"] .btn-glow {
+            background: linear-gradient(135deg, #141414, #33312E);
+            color: #FAF8F5;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-3px) rotate(-1deg);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+        }
+
+        .btn-linkedin {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-linkedin:hover {
+            background: var(--card-hover);
+            border-color: var(--accent-sand);
+            transform: translateY(-2px);
+        }
+
+        /* ORGANIC / ARCH PORTRAIT SHOWCASE */
+        .portrait-stage {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .organic-frame {
+            width: 315px;
+            height: 375px;
+            border-radius: 42% 58% 52% 48% / 36% 42% 58% 64%;
+            background: linear-gradient(135deg, var(--accent-white), var(--accent-sand), var(--accent-silver));
+            padding: 5px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+            transform: rotate(-2deg);
+            transition: transform 0.4s ease, border-radius 0.4s ease;
+            position: relative;
+        }
+
+        .portrait-stage:hover .organic-frame {
+            transform: rotate(0deg) scale(1.03);
+            border-radius: 48% 52% 46% 54% / 44% 38% 62% 56%;
+        }
+
+        .profile-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 40% 56% 50% 46% / 34% 40% 56% 62%;
+            overflow: hidden;
+            background: linear-gradient(145deg, #2A2825, #181715);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-radius 0.4s ease;
+        }
+
+        .portrait-stage:hover .profile-inner {
+            border-radius: 46% 50% 44% 52% / 42% 36% 60% 54%;
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 25%;
+            display: block;
+        }
+
+        .profile-fallback {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-style: italic;
+            color: var(--accent-cream);
+            letter-spacing: 0.05em;
+        }
+
+        /* Floating Editorial Sticker Pills */
+        .sticker {
+            position: absolute;
+            padding: 0.5rem 0.95rem;
+            border-radius: 999px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+            z-index: 2;
+        }
+
+        .sticker-top {
+            top: 8px;
+            right: 4px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+            transform: rotate(5deg);
+        }
+
+        .sticker-bottom-left {
+            bottom: 18px;
+            left: 0;
+            background: var(--bg-secondary);
+            color: var(--accent-sand);
+            border: 1px solid var(--card-border);
+            transform: rotate(-4deg);
+        }
+
+        .sticker-bottom-right {
+            bottom: -4px;
+            right: 16px;
+            background: var(--accent-cream);
+            color: var(--btn-text-dark);
+            transform: rotate(3deg);
+            text-decoration: none;
+            transition: transform 0.25s ease;
+        }
+
+        [data-theme="light"] .sticker-bottom-right {
+            background: #141414;
+            color: #FAF8F5;
+        }
+
+        .sticker-bottom-right:hover {
+            transform: rotate(0deg) scale(1.06);
+        }
+
+        /* Section Titles */
+        section {
+            padding: 3rem 0;
+        }
+
+        .section-heading {
+            margin-bottom: 1.85rem;
+        }
+
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-sand);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .section-heading h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.35rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-top: 0.2rem;
+        }
+
+        /* About Me Asymmetrical Bento */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 1.65rem;
+            align-items: start;
+        }
+
+        .about-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(14px);
+            border-radius: 24px 24px 24px 6px;
+            padding: 2.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-white), var(--accent-sand), var(--accent-silver));
+        }
+
+        .about-card p {
+            color: var(--text-secondary);
+            font-size: 0.99rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .highlight-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(12px);
+            border-radius: 18px;
+            padding: 1.05rem 1.25rem;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .highlight-item:nth-child(1) { transform: rotate(-1deg); border-left: 4px solid var(--accent-white); }
+        .highlight-item:nth-child(2) { transform: rotate(1deg); border-left: 4px solid var(--accent-sand); }
+        .highlight-item:nth-child(3) { transform: rotate(-0.8deg); border-left: 4px solid var(--accent-silver); }
+
+        .highlight-item:hover {
+            transform: rotate(0deg) translateY(-4px);
+            border-color: var(--accent-sand);
+        }
+
+        .highlight-item span {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--accent-sand);
+            margin-bottom: 0.2rem;
+        }
+
+        .highlight-item strong {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        /* Academic Section */
+        .academic-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(14px);
+            border-radius: 22px;
+            padding: 2.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .academic-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, var(--accent-cream), var(--accent-silver));
+        }
+
+        .academic-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .academic-degree {
+            color: var(--accent-cream);
+            font-weight: 700;
+            font-size: 1.02rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .academic-desc {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            margin-bottom: 1.15rem;
+            max-width: 680px;
+        }
+
+        .pill-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        .course-pill {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.38rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(243, 234, 216, 0.08);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+        }
+
+        .year-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 0.65rem 1.2rem;
+            border-radius: 14px;
+            background: var(--bg-secondary);
+            color: var(--accent-cream);
+            border: 1px solid var(--card-border);
+            transform: rotate(2deg);
+        }
+
+        /* Monochrome & Cream Toolkit Grid */
+        .toolkit-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.45rem;
+        }
+
+        .tool-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(14px);
+            border-radius: 22px;
+            padding: 1.85rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .tool-box:nth-child(2) {
+            transform: translateY(12px);
+        }
+
+        .tool-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .tool-box.cream-box::before { background: var(--accent-cream); }
+        .tool-box.silver-box::before { background: var(--accent-silver); }
+        .tool-box.white-box::before { background: var(--accent-white); }
+
+        .tool-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+            border-color: var(--accent-sand);
+        }
+
+        .tool-box:nth-child(2):hover {
+            transform: translateY(7px);
+        }
+
+        .tool-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            margin-bottom: 0.35rem;
+            color: var(--text-primary);
+        }
+
+        .tool-box p {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+        }
+
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.42rem 0.78rem;
+            border-radius: 8px;
+            background: rgba(243, 234, 216, 0.08);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+            transition: all 0.2s ease;
+        }
+
+        .chip:hover {
+            background: var(--accent-cream);
+            color: var(--btn-text-dark);
+        }
+
+        /* Projects & Talks (Staggered Masonry Layout with Poster Pop-up) */
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            padding: 0.55rem 1.2rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.22s ease;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--accent-cream);
+            color: var(--btn-text-dark);
+            border-color: transparent;
+        }
+
+        [data-theme="light"] .tab-btn.active,
+        [data-theme="light"] .tab-btn:hover {
+            background: #141414;
+            color: #FAF8F5;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(14px);
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .project-card:nth-child(2) {
+            margin-top: 2rem;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            background: var(--card-hover);
+            border-color: var(--accent-sand);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        /* Poster / Cover Preview with Click-to-Enlarge */
+        .project-cover {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--card-border);
+            cursor: pointer;
+        }
+
+        .project-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .project-card:hover .project-cover img {
+            transform: scale(1.05);
+        }
+
+        .poster-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(13, 13, 13, 0.55);
+            color: #FAF8F5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-cover:hover .poster-overlay {
+            opacity: 1;
+        }
+
+        .photo-fallback {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(243, 234, 216, 0.1), rgba(158, 155, 149, 0.1));
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+        }
+
+        .project-body {
+            padding: 1.85rem;
+        }
+
+        .project-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--accent-sand);
+            margin-bottom: 0.55rem;
+            letter-spacing: 0.05em;
+        }
+
+        .project-body h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-body p {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .stack-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .stack-row span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.32rem 0.7rem;
+            border-radius: 8px;
+            background: rgba(243, 234, 216, 0.08);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+        }
+
+        .card-footer {
+            border-top: 1px solid var(--card-border);
+            padding-top: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .card-link {
+            background: none;
+            border: none;
+            color: var(--accent-cream);
+            text-decoration: none;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: gap 0.2s ease, opacity 0.2s ease;
+        }
+
+        .card-link:hover {
+            gap: 0.65rem;
+            opacity: 0.85;
+        }
+
+        /* Editorial Contact Banner */
+        .connect-banner {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(16px);
+            border-radius: 28px;
+            padding: 3.1rem 2rem;
+            text-align: center;
+            margin-top: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .connect-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-silver), var(--accent-cream), var(--accent-white));
+        }
+
+        .connect-banner h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .connect-banner p {
+            color: var(--text-secondary);
+            max-width: 520px;
+            margin: 0 auto 2rem;
+        }
+
+        .connect-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.9rem;
+        }
+
+        /* Lightbox Pop-up Modal untuk Gambar Poster */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(10, 10, 10, 0.82);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            position: relative;
+            max-width: 520px;
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--card-border);
+            padding: 1rem;
+            border-radius: 14px;
+            transform: scale(0.88) translateY(20px);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .modal.open .modal-box {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-box img {
+            width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--accent-cream);
+            color: var(--btn-text-dark);
+            border: 2px solid var(--bg-secondary);
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg) scale(1.08);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 0;
+            color: var(--text-secondary);
+            font-size: 0.86rem;
+            border-top: 1px solid var(--card-border);
+        }
+
+        @media (max-width: 900px) {
+            .hero,
+            .about-grid,
+            .toolkit-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .tool-box:nth-child(2),
+            .project-card:nth-child(2) {
+                transform: none;
+                margin-top: 0;
+            }
+            .organic-frame {
+                width: 270px;
+                height: 320px;
+            }
+            .nav-links a {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo"><span class="logo-dot"></span> AISYAH SOFEA.</a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#academic">Academic</a>
+                <a href="#toolkit">Toolkit</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+                <button class="theme-btn" id="themeToggle">☀ Cream Mode</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div>
+                <div class="hero-tag">
+                    <span class="pulse-dot"></span>
+                    NUR AISYAH SOFEA &bull; DATA ENGINEERING @ UTM
+                </div>
+                <h1 class="mega-welcome">
+                    <span class="top-line">WELCOME TO</span>
+                    <span class="highlight-line">AISYAH'S E-PORTFOLIO</span>
+                </h1>
+                <div class="typing-wrapper" id="typingText">Data Engineering Undergraduate</div>
+                <p class="hero-story">
+                    Bachelor of Computer Science (Data Engineering) with Honours student at Universiti Teknologi Malaysia (UTM). Blending analytical data precision with creative problem-solving.
+                </p>
+
+                <div class="cta-group">
+                    <a href="#projects" class="btn btn-glow">Explore Work &amp; Talks &rarr;</a>
+                    <a href="https://www.linkedin.com/in/aisyah-sofea-ismail" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+
+            <!-- Organic Portrait Frame with Floating Stickers -->
+            <div class="portrait-stage">
+                <span class="sticker sticker-top">📊 Data &amp; Analytics</span>
+                <div class="organic-frame">
+                    <div class="profile-inner">
+                        <!-- Upload gambar awak sebagai 'profile.jpg' di GitHub -->
+                        <img src="profile.jpg" alt="Nur Aisyah Sofea" class="profile-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="profile-fallback" style="display:none;">AS</span>
+                    </div>
+                </div>
+                <span class="sticker sticker-bottom-left">🎓 UTM Johor</span>
+                <a href="#contact" class="sticker sticker-bottom-right">Let's Connect ✨</a>
+            </div>
+        </section>
+
+        <!-- Section 01: About Me -->
+        <section id="about" class="reveal">
+            <div class="section-heading">
+                <span class="eyebrow">01 // Who I Am</span>
+                <h2>About Me</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <p>
+                        Hi, I’m <strong>Nur Aisyah Sofea Binti Ismail</strong>. As a Data Engineering undergraduate at <strong>Universiti Teknologi Malaysia (UTM)</strong>, I focus on data management, analytical problem-solving, and building efficient data workflows.
+                    </p>
+                    <p>
+                        Beyond technical coursework, I actively engage in industry sharing sessions and collaborative projects to bridge analytical thinking with real-world creativity.
+                    </p>
+                </div>
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <span>Core Focus</span>
+                        <strong>Data Management &amp; Analytical Workflows</strong>
+                    </div>
+                    <div class="highlight-item">
+                        <span>Mindset</span>
+                        <strong>Analytical Precision + Creative Thinking</strong>
+                    </div>
+                    <div class="highlight-item">
+                        <span>University</span>
+                        <strong>Universiti Teknologi Malaysia (UTM)</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 02: Academic Background -->
+        <section id="academic" class="reveal">
+            <div class="section-heading">
+                <span class="eyebrow">02 // Education</span>
+                <h2>Academic Background</h2>
+            </div>
+            <div class="academic-card">
+                <div>
+                    <h3>Universiti Teknologi Malaysia (UTM)</h3>
+                    <div class="academic-degree">Bachelor of Computer Science (Data Engineering) with Honours</div>
+                    <p class="academic-desc">
+                        Developing strong foundations in database systems, data processing, statistical analysis, and software engineering principles.
+                    </p>
+                    <div class="pill-wrap">
+                        <span class="course-pill">Database Management</span>
+                        <span class="course-pill">Data Analysis &amp; Mining</span>
+                        <span class="course-pill">Programming &amp; Algorithms</span>
+                        <span class="course-pill">Problem Solving</span>
+                    </div>
+                </div>
+                <div class="year-badge">UTM &bull; Data Engineering</div>
+            </div>
+        </section>
+
+        <!-- Section 03: Core Competencies / Toolkit -->
+        <section id="toolkit" class="reveal">
+            <div class="section-heading">
+                <span class="eyebrow">03 // Core Competencies</span>
+                <h2>Skills &amp; Technical Toolkit</h2>
+            </div>
+            <div class="toolkit-grid">
+                <div class="tool-box cream-box">
+                    <h3>Data &amp; Databases</h3>
+                    <p>Structuring, querying, and extracting meaningful insights from complex datasets.</p>
+                    <div class="chip-group">
+                        <span class="chip">Data Engineering</span>
+                        <span class="chip">SQL</span>
+                        <span class="chip">Database Management</span>
+                        <span class="chip">Data Analysis</span>
+                    </div>
+                </div>
+                <div class="tool-box silver-box">
+                    <h3>Programming &amp; Tools</h3>
+                    <p>Writing clean, reproducible scripts and building data-driven workflows.</p>
+                    <div class="chip-group">
+                        <span class="chip">Python</span>
+                        <span class="chip">Git &amp; GitHub</span>
+                        <span class="chip">HTML &amp; CSS</span>
+                        <span class="chip">Data Visualization</span>
+                    </div>
+                </div>
+                <div class="tool-box white-box">
+                    <h3>Creative &amp; Professional</h3>
+                    <p>Translating technical findings into clear, human-centered solutions.</p>
+                    <div class="chip-group">
+                        <span class="chip">Creative Thinking</span>
+                        <span class="chip">Problem Solving</span>
+                        <span class="chip">Design Thinking</span>
+                        <span class="chip">Team Collaboration</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 04: Featured Project & Event -->
+        <section id="projects" class="reveal">
+            <div class="section-heading">
+                <span class="eyebrow">04 // Featured Work</span>
+                <h2>Projects &amp; Industry Events</h2>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-filter="all">All Highlights</button>
+                <button class="tab-btn" data-filter="talks">Industry Talks</button>
+                <button class="tab-btn" data-filter="data">Data Projects</button>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Card 1: Industry Talk: Creative Thinking -->
+                <article class="project-card" data-category="talks">
+                    <div class="project-cover" onclick="openModal('poster-talk.jpg')">
+                        <!-- Upload poster sebagai 'poster-talk.jpg' di GitHub -->
+                        <img src="poster-talk.jpg" alt="Industry Talk: Creative Thinking Poster" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-fallback">🎤 Industry Talk: Creative Thinking Poster</div>
+                        <div class="poster-overlay">Click to Enlarge Poster</div>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tag">INDUSTRY TALK &amp; EVENT</div>
+                        <h3>Industry Talk: Creative Thinking</h3>
+                        <p>
+                            An industry engagement session exploring creative problem-solving frameworks, innovative ideation, and applying design thinking approaches within technical and data-driven environments.
+                        </p>
+                        <div class="stack-row">
+                            <span>Creative Thinking</span>
+                            <span>Design Thinking</span>
+                            <span>Ideation</span>
+                        </div>
+                        <div class="card-footer">
+                            <button class="card-link" onclick="openModal('poster-talk.jpg')">Pop-up Full Poster &rarr;</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Placeholder untuk Projek Data Engineering seterusnya -->
+                <article class="project-card" data-category="data">
+                    <div class="project-cover">
+                        <img src="project-data.jpg" alt="Data Engineering Workflow" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="photo-fallback" style="display:flex;">📊 Data Engineering &amp; SQL Analytics</div>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-tag">DATA ENGINEERING &bull; UTM</div>
+                        <h3>Data Workflow &amp; Analytical Modeling</h3>
+                        <p>
+                            Designing relational database schemas, cleaning raw datasets with Python, and performing SQL-driven exploratory analysis to support clear decision-making.
+                        </p>
+                        <div class="stack-row">
+                            <span>Python</span>
+                            <span>SQL</span>
+                            <span>Database Design</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://www.linkedin.com/in/aisyah-sofea-ismail" target="_blank" rel="noopener noreferrer" class="card-link">Connect for Details &nearr;</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="reveal">
+            <div class="connect-banner">
+                <h2>Let's Connect &amp; Collaborate</h2>
+                <p>Open to data engineering opportunities, academic collaborations, and industry discussions.</p>
+                <div class="connect-actions">
+                    <a href="https://www.linkedin.com/in/aisyah-sofea-ismail" target="_blank" rel="noopener noreferrer" class="btn btn-glow">Connect on LinkedIn &nearr;</a>
+                    <a href="#about" class="btn btn-linkedin">Back to Top &uarr;</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 Nur Aisyah Sofea Binti Ismail &bull; Bachelor of Computer Science (Data Engineering), UTM
+        </div>
+    </footer>
+
+    <!-- Pop-up Modal untuk Gambar Poster -->
+    <div id="posterModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal(event, true)">&times;</button>
+            <img id="modalImg" src="" alt="Full Poster Preview" />
+        </div>
+    </div>
+
+    <script>
+        // 1. Dark (Obsidian Black) & Light (Warm Cream) Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlEl = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+            const nextTheme = isDark ? 'light' : 'dark';
+            htmlEl.setAttribute('data-theme', nextTheme);
+            themeToggle.textContent = nextTheme === 'dark' ? '☀ Cream Mode' : '🌙 Dark Mode';
+        });
+
+        // 2. Typing Effect in Hero
+        const roles = [
+            "Data Engineering Undergraduate @ UTM",
+            "Blending Data Precision & Creative Thinking",
+            "SQL, Python & Analytical Workflows",
+            "Nur Aisyah Sofea Binti Ismail"
+        ];
+        let roleIdx = 0, charIdx = 0, isDeleting = false;
+        const typingEl = document.getElementById('typingText');
+
+        function typeLoop() {
+            const current = roles[roleIdx];
+            typingEl.textContent = isDeleting
+                ? current.substring(0, charIdx--)
+                : current.substring(0, charIdx++);
+
+            let delay = isDeleting ? 45 : 85;
+            if (!isDeleting && charIdx === current.length + 1) {
+                isDeleting = true;
+                delay = 1600;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                roleIdx = (roleIdx + 1) % roles.length;
+                delay = 400;
+            }
+            setTimeout(typeLoop, delay);
+        }
+        typeLoop();
+
+        // 3. Project Filter Tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    const cat = card.getAttribute('data-category');
+                    if (filter === 'all' || cat === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 4. Pop-up Lightbox Modal untuk Poster
+        function openModal(imgSrc) {
+            const modal = document.getElementById('posterModal');
+            document.getElementById('modalImg').src = imgSrc;
+            modal.classList.add('open');
+        }
+
+        function closeModal(e, force = false) {
+            if (force || e.target.id === 'posterModal') {
+                document.getElementById('posterModal').classList.remove('open');
+            }
+        }
+
+        // 5. Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
